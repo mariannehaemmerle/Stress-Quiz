@@ -87,6 +87,109 @@
     .cta:hover {
       color: #ffffff;
     }
+
+    /* ===== EFT-Programm ===== */
+    #eftSection {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 600px;
+      width: 100%;
+      margin-top: 30px;
+      display: none;
+    }
+    #eftSection h2 {
+      color: #ffcc00;
+      text-align: center;
+      margin-top: 0;
+    }
+    #eftSection h3 {
+      color: #ffcc00;
+      margin-bottom: 10px;
+    }
+    .eft-step {
+      display: none;
+    }
+    .eft-step.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .eft-point-emoji {
+      font-size: 3rem;
+      text-align: center;
+      margin: 10px 0;
+    }
+    .eft-phrase {
+      background-color: rgba(255, 204, 0, 0.15);
+      border-left: 4px solid #ffcc00;
+      padding: 12px 15px;
+      border-radius: 6px;
+      font-style: italic;
+      font-size: 1.1rem;
+      margin: 15px 0;
+    }
+    .eft-instruction {
+      font-size: 1rem;
+      color: #ffd;
+    }
+    .eft-progress {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #ffd;
+      margin-bottom: 10px;
+    }
+    .eft-progress-bar {
+      height: 6px;
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .eft-progress-bar div {
+      height: 100%;
+      width: 0;
+      background-color: #ffcc00;
+      transition: width 0.3s ease;
+    }
+    .eft-slider-wrap {
+      margin: 20px 0;
+      text-align: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #ff6600;
+      cursor: pointer;
+    }
+    .eft-slider-value {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #ffcc00;
+    }
+    .eft-btn-row {
+      display: flex;
+      gap: 10px;
+    }
+    .eft-btn-row button {
+      flex: 1;
+    }
+    button.eft-secondary {
+      background-color: transparent;
+      border: 2px solid #ffcc00;
+      color: #ffcc00;
+    }
+    button.eft-secondary:hover {
+      background-color: rgba(255, 204, 0, 0.15);
+      color: #fff;
+    }
+    .eft-note {
+      font-size: 0.85rem;
+      color: #ddd;
+      margin-top: 20px;
+    }
   </style>
 </head>
 <body>
@@ -113,7 +216,105 @@
       </div>
       <button type="submit">Ergebnis anzeigen</button>
       <div id="result"></div>
+      <button type="button" id="eftStartBtn" style="display:none;">🌸 Jetzt EFT-Klopfübung starten</button>
     </form>
+
+    <!-- ===== EFT-Programm ===== -->
+    <div id="eftSection">
+      <h2>🌸 Dein EFT-Programm</h2>
+      <div class="eft-progress" id="eftProgressText"></div>
+      <div class="eft-progress-bar"><div id="eftProgressFill"></div></div>
+
+      <!-- Schritt: Einführung -->
+      <div class="eft-step" id="eftIntro">
+        <h3>Was ist EFT?</h3>
+        <p class="eft-instruction">
+          EFT (Emotional Freedom Techniques), auch „Klopfakupressur" genannt, ist eine sanfte
+          Methode zur Stresslösung. Dabei klopfst du mit den Fingerspitzen bestimmte Punkte
+          an Gesicht und Oberkörper, während du dich auf dein Stressthema konzentrierst.
+        </p>
+        <p class="eft-instruction">
+          Nimm dir jetzt ca. 5 Minuten Zeit für dich – an einem Ort, an dem du ungestört bist.
+        </p>
+        <button type="button" data-eft="next">Los geht's</button>
+      </div>
+
+      <!-- Schritt: Ausgangswert -->
+      <div class="eft-step" id="eftSudBefore">
+        <h3>Wie stark ist dein Stress gerade?</h3>
+        <p class="eft-instruction">
+          Spüre kurz in dich hinein: Wie stark fühlt sich dein Stress in diesem Moment an?
+          0 bedeutet „völlig entspannt", 10 bedeutet „maximal gestresst".
+        </p>
+        <div class="eft-slider-wrap">
+          <div class="eft-slider-value" id="sudBeforeValue">5</div>
+          <input type="range" id="sudBefore" min="0" max="10" value="5" />
+        </div>
+        <button type="button" data-eft="next">Weiter</button>
+      </div>
+
+      <!-- Schritt: Setup -->
+      <div class="eft-step" id="eftSetup">
+        <h3>Der Einstimmungssatz</h3>
+        <div class="eft-point-emoji">🤚</div>
+        <p class="eft-instruction">
+          Klopfe mit den Fingerspitzen der einen Hand sanft auf die Außenkante der anderen
+          Hand (Handkantenpunkt) und sprich dabei <strong>dreimal laut oder leise</strong>:
+        </p>
+        <div class="eft-phrase" id="setupPhrase"></div>
+        <button type="button" data-eft="next">Ich habe den Satz 3× gesprochen</button>
+      </div>
+
+      <!-- Schritt: Klopfpunkt (wird dynamisch befüllt) -->
+      <div class="eft-step" id="eftPoint">
+        <h3 id="pointName"></h3>
+        <div class="eft-point-emoji" id="pointEmoji"></div>
+        <p class="eft-instruction" id="pointInstruction"></p>
+        <p class="eft-instruction">Klopfe ca. 7-mal sanft und sprich dabei:</p>
+        <div class="eft-phrase" id="pointPhrase"></div>
+        <button type="button" data-eft="next">Weiter zum nächsten Punkt</button>
+      </div>
+
+      <!-- Schritt: Abschluss der Runde -->
+      <div class="eft-step" id="eftBreathe">
+        <h3>Tief durchatmen</h3>
+        <div class="eft-point-emoji">🌬️</div>
+        <p class="eft-instruction">
+          Sehr gut! Du hast eine ganze Klopfrunde geschafft. Atme jetzt einmal tief ein …
+          halte den Atem kurz … und lass ihn langsam wieder los. Trinke gerne einen Schluck Wasser.
+        </p>
+        <button type="button" data-eft="next">Weiter</button>
+      </div>
+
+      <!-- Schritt: Endwert -->
+      <div class="eft-step" id="eftSudAfter">
+        <h3>Wie stark ist dein Stress jetzt?</h3>
+        <p class="eft-instruction">
+          Spüre noch einmal in dich hinein und bewerte deinen Stress erneut von 0 bis 10.
+        </p>
+        <div class="eft-slider-wrap">
+          <div class="eft-slider-value" id="sudAfterValue">5</div>
+          <input type="range" id="sudAfter" min="0" max="10" value="5" />
+        </div>
+        <button type="button" data-eft="finish">Auswertung anzeigen</button>
+      </div>
+
+      <!-- Schritt: Auswertung -->
+      <div class="eft-step" id="eftResult">
+        <h3>Deine Auswertung</h3>
+        <div class="eft-phrase" id="eftResultText"></div>
+        <div class="eft-btn-row">
+          <button type="button" class="eft-secondary" data-eft="repeat">🔁 Noch eine Runde</button>
+        </div>
+        <a class="cta" href="https://www.erschaffe-dich-neu.at/ich-bin-genug-kampagne" target="_blank">
+          🌟 Vertiefe deine Arbeit – Ich bin genug
+        </a>
+        <p class="eft-note">
+          Hinweis: EFT ersetzt keine ärztliche oder psychotherapeutische Behandlung.
+          Bei starken oder anhaltenden Beschwerden wende dich bitte an eine Fachperson.
+        </p>
+      </div>
+    </div>
 
     <a class="cta" href="https://www.erschaffe-dich-neu.at/ich-bin-genug-kampagne" target="_blank">
       🌟 Ich bin genug – jetzt mit mir arbeiten
@@ -121,6 +322,9 @@
   </div>
 
   <script>
+    // ===== Quiz =====
+    let stressLevel = null; // "high" | "medium" | "low"
+
     document.getElementById("quizForm").addEventListener("submit", function (event) {
       event.preventDefault();
       let total = 0;
@@ -135,12 +339,164 @@
 
       const resultDiv = document.getElementById("result");
       if (total >= 7) {
+        stressLevel = "high";
         resultDiv.textContent = "⚠️ Du stehst stark unter Stress.";
       } else if (total >= 4) {
+        stressLevel = "medium";
         resultDiv.textContent = "😐 Du bist leicht gestresst, aber im Rahmen.";
       } else {
+        stressLevel = "low";
         resultDiv.textContent = "🌿 Du wirkst entspannt – weiter so!";
       }
+      document.getElementById("eftStartBtn").style.display = "block";
+    });
+
+    // ===== EFT-Programm =====
+    const eftPhrases = {
+      high: {
+        setup: "Auch wenn ich gerade stark gestresst und angespannt bin, liebe und akzeptiere ich mich so, wie ich bin.",
+        reminder: [
+          "Dieser ganze Stress …",
+          "Diese Anspannung in meinem Körper …",
+          "All dieser Druck …",
+          "Ich darf jetzt loslassen …",
+          "Ich erlaube mir, ruhiger zu werden …",
+          "Mit jedem Klopfen wird es leichter …",
+          "Ich komme zurück in meine Ruhe …",
+          "Ich bin sicher – ich darf entspannen …"
+        ],
+      },
+      medium: {
+        setup: "Auch wenn ich mich im Moment etwas gestresst fühle, liebe und akzeptiere ich mich so, wie ich bin.",
+        reminder: [
+          "Dieser leichte Stress …",
+          "Diese innere Unruhe …",
+          "Ich nehme meinen Stress wahr …",
+          "Und ich darf ihn jetzt loslassen …",
+          "Ich atme durch und werde ruhiger …",
+          "Mit jedem Klopfen entspanne ich mehr …",
+          "Ich vertraue mir und meinem Weg …",
+          "Ich bin genug – genau so, wie ich bin …"
+        ],
+      },
+      low: {
+        setup: "Auch wenn kleine Restspannungen da sind, liebe und akzeptiere ich mich voll und ganz.",
+        reminder: [
+          "Ich fühle mich schon recht entspannt …",
+          "Und ich vertiefe diese Ruhe jetzt …",
+          "Mein Körper darf ganz loslassen …",
+          "Mein Geist wird still und klar …",
+          "Ich stärke meine innere Balance …",
+          "Ruhe und Gelassenheit fließen durch mich …",
+          "Ich bin dankbar für diesen Moment …",
+          "Ich bin genug – genau so, wie ich bin …"
+        ],
+      },
+    };
+
+    const eftPoints = [
+      { name: "Augenbrauenpunkt", emoji: "🙂", instruction: "Klopfe am inneren Ende der Augenbraue, direkt über der Nasenwurzel." },
+      { name: "Seitlicher Augenpunkt", emoji: "👁️", instruction: "Klopfe seitlich neben dem Auge, auf dem Knochen der Augenhöhle." },
+      { name: "Unter dem Auge", emoji: "👀", instruction: "Klopfe auf den Knochen direkt unter dem Auge, unterhalb der Pupille." },
+      { name: "Unter der Nase", emoji: "👃", instruction: "Klopfe in die Vertiefung zwischen Nase und Oberlippe." },
+      { name: "Kinnpunkt", emoji: "😌", instruction: "Klopfe in die Vertiefung zwischen Unterlippe und Kinn." },
+      { name: "Schlüsselbeinpunkt", emoji: "💛", instruction: "Klopfe knapp unterhalb des Schlüsselbeins, etwa 2–3 cm neben der Mitte." },
+      { name: "Unter dem Arm", emoji: "🤗", instruction: "Klopfe seitlich am Oberkörper, ca. eine Handbreit unter der Achsel." },
+      { name: "Scheitelpunkt", emoji: "👑", instruction: "Klopfe mit allen Fingerspitzen sanft auf den höchsten Punkt deines Kopfes." },
+    ];
+
+    // Ablauf: intro → sudBefore → setup → 8 Klopfpunkte → breathe → sudAfter → result
+    const eftFlow = ["eftIntro", "eftSudBefore", "eftSetup", "eftPoint", "eftBreathe", "eftSudAfter", "eftResult"];
+    let flowIndex = 0;
+    let pointIndex = 0;
+    const totalSteps = eftFlow.length - 1 + eftPoints.length - 1; // Punkte-Schritt zählt 8-fach
+
+    const eftSection = document.getElementById("eftSection");
+
+    function currentStepNumber() {
+      let n = flowIndex;
+      if (eftFlow[flowIndex] === "eftPoint") n += pointIndex;
+      else if (flowIndex > eftFlow.indexOf("eftPoint")) n += eftPoints.length - 1;
+      return n;
+    }
+
+    function showStep() {
+      document.querySelectorAll(".eft-step").forEach((el) => el.classList.remove("active"));
+      const stepId = eftFlow[flowIndex];
+      document.getElementById(stepId).classList.add("active");
+
+      if (stepId === "eftPoint") {
+        const p = eftPoints[pointIndex];
+        document.getElementById("pointName").textContent = `Klopfpunkt ${pointIndex + 1} von ${eftPoints.length}: ${p.name}`;
+        document.getElementById("pointEmoji").textContent = p.emoji;
+        document.getElementById("pointInstruction").textContent = p.instruction;
+        document.getElementById("pointPhrase").textContent = eftPhrases[stressLevel].reminder[pointIndex];
+      }
+      if (stepId === "eftSetup") {
+        document.getElementById("setupPhrase").textContent = "„" + eftPhrases[stressLevel].setup + "“";
+      }
+
+      const stepNo = currentStepNumber();
+      document.getElementById("eftProgressText").textContent = `Schritt ${stepNo + 1} von ${totalSteps + 1}`;
+      document.getElementById("eftProgressFill").style.width = (stepNo / totalSteps) * 100 + "%";
+    }
+
+    function nextStep() {
+      if (eftFlow[flowIndex] === "eftPoint" && pointIndex < eftPoints.length - 1) {
+        pointIndex++;
+      } else {
+        flowIndex++;
+      }
+      showStep();
+    }
+
+    function startEft(keepBefore) {
+      flowIndex = keepBefore ? eftFlow.indexOf("eftSetup") : 0;
+      pointIndex = 0;
+      eftSection.style.display = "block";
+      showStep();
+      eftSection.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function finishEft() {
+      const before = parseInt(document.getElementById("sudBefore").value);
+      const after = parseInt(document.getElementById("sudAfter").value);
+      const resultText = document.getElementById("eftResultText");
+      const diff = before - after;
+
+      if (diff >= 3) {
+        resultText.textContent = `🎉 Wunderbar! Dein Stresswert ist von ${before} auf ${after} gesunken. Das Klopfen wirkt – gönn dir dieses Ritual gerne täglich.`;
+      } else if (diff >= 1) {
+        resultText.textContent = `🌱 Schön! Dein Stresswert ist von ${before} auf ${after} gesunken. Oft vertieft eine zweite Runde die Entspannung noch deutlich.`;
+      } else if (diff === 0) {
+        resultText.textContent = `😌 Dein Wert ist bei ${after} geblieben. Das ist okay – manchmal braucht es 2–3 Runden, bis sich etwas löst. Probiere gleich noch eine Runde.`;
+      } else {
+        resultText.textContent = `💛 Dein Wert ist auf ${after} gestiegen. Auch das kommt vor: Manchmal wird ein Gefühl erst bewusst, bevor es sich löst. Bleib dran und klopfe noch eine Runde.`;
+      }
+      flowIndex = eftFlow.indexOf("eftResult");
+      showStep();
+    }
+
+    document.getElementById("eftStartBtn").addEventListener("click", () => startEft(false));
+
+    eftSection.addEventListener("click", (event) => {
+      const action = event.target.dataset.eft;
+      if (action === "next") nextStep();
+      if (action === "finish") finishEft();
+      if (action === "repeat") {
+        // Der Endwert der letzten Runde wird zum Ausgangswert der neuen Runde
+        document.getElementById("sudBefore").value = document.getElementById("sudAfter").value;
+        document.getElementById("sudBeforeValue").textContent = document.getElementById("sudBefore").value;
+        startEft(true);
+      }
+    });
+
+    // Slider-Werte live anzeigen
+    document.getElementById("sudBefore").addEventListener("input", function () {
+      document.getElementById("sudBeforeValue").textContent = this.value;
+    });
+    document.getElementById("sudAfter").addEventListener("input", function () {
+      document.getElementById("sudAfterValue").textContent = this.value;
     });
   </script>
 </body>
