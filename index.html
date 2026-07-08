@@ -5,107 +5,185 @@
   <title>Bist du gestresst?</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
     * {
       box-sizing: border-box;
     }
+    :root {
+      --creme: #faf6ee;
+      --beige: #efe6d4;
+      --beige-dunkel: #e3d5ba;
+      --gold: #c9a227;
+      --gold-dunkel: #9a7b1c;
+      --gold-hell: #f3df9a;
+      --text: #5b4a32;
+      --text-hell: #8a7a5f;
+      --gold-verlauf: linear-gradient(180deg, #f6e7b3 0%, #e6c85e 25%, #c9a227 48%, #8f6f14 55%, #d9b94f 78%, #f6e7b3 100%);
+    }
     body {
       margin: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      background: url('https://images.unsplash.com/photo-1553532430-b25f9c7f7c96?auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
-      background-size: cover;
-      color: #fff;
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at top, rgba(246, 231, 179, 0.45) 0%, rgba(246, 231, 179, 0) 55%),
+        linear-gradient(160deg, var(--creme) 0%, var(--beige) 55%, var(--beige-dunkel) 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-size: 1.05rem;
     }
     .overlay {
-      background-color: rgba(0, 0, 0, 0.6);
       min-height: 100vh;
-      padding: 40px 20px;
+      padding: 50px 20px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
     }
+    /* Hochglanz-Gold-Schrift */
+    .gold-text, h1, #eftSection h2, #eftSection h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      background: var(--gold-verlauf);
+      background-size: 100% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 1px 1px rgba(255, 253, 245, 0.9)) drop-shadow(0 2px 3px rgba(154, 123, 28, 0.35));
+    }
     h1 {
-      font-size: 2.5rem;
-      margin-bottom: 30px;
-      color: #ffcc00;
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
       text-align: center;
+      animation: goldShine 6s ease-in-out infinite;
+    }
+    @keyframes goldShine {
+      0%, 100% { background-position: 50% 0%; }
+      50%      { background-position: 50% 100%; }
+    }
+    .subtitle {
+      text-align: center;
+      color: var(--text-hell);
+      font-style: italic;
+      font-size: 1.2rem;
+      margin: 0 0 30px;
+      letter-spacing: 0.06em;
+    }
+    .gold-divider {
+      width: 120px;
+      height: 2px;
+      border: none;
+      margin: 0 auto 30px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
     form {
-      background-color: rgba(255, 255, 255, 0.1);
-      padding: 30px;
-      border-radius: 10px;
+      background-color: rgba(255, 253, 247, 0.85);
+      padding: 35px;
+      border-radius: 14px;
       max-width: 600px;
       width: 100%;
+      border: 1px solid rgba(201, 162, 39, 0.45);
+      box-shadow:
+        0 20px 45px rgba(154, 123, 28, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
     .question {
       margin-bottom: 25px;
     }
     .question p {
-      font-size: 1.1rem;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 600;
       margin-bottom: 10px;
-      color: #ffd;
+      color: var(--text);
     }
     label {
       display: block;
       margin-bottom: 8px;
-      font-size: 1rem;
+      font-size: 1.05rem;
       cursor: pointer;
+      color: var(--text);
     }
     input[type="radio"] {
       margin-right: 10px;
+      accent-color: var(--gold);
     }
+    /* Hochglanz-Gold-Buttons */
     button {
-      background-color: #ff6600;
-      color: #fff;
-      border: none;
-      padding: 12px 24px;
-      font-size: 1.1rem;
+      background: linear-gradient(180deg, #f0d98a 0%, #d9b94f 30%, #c9a227 60%, #b18b1d 100%);
+      color: #443309;
+      border: 1px solid #a8841c;
+      padding: 13px 24px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
       cursor: pointer;
-      border-radius: 6px;
+      border-radius: 8px;
       width: 100%;
       margin-top: 20px;
+      box-shadow:
+        0 6px 14px rgba(154, 123, 28, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      text-shadow: 0 1px 0 rgba(255, 245, 210, 0.7);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
     button:hover {
-      background-color: #e65c00;
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow:
+        0 9px 18px rgba(154, 123, 28, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
     }
     #result {
       margin-top: 30px;
       text-align: center;
+      font-family: "Playfair Display", Georgia, serif;
       font-size: 1.3rem;
-      font-weight: bold;
-      color: #ffcc00;
+      font-weight: 600;
+      color: var(--gold-dunkel);
     }
     .cta {
       display: block;
       margin-top: 30px;
       text-align: center;
+      font-family: "Playfair Display", Georgia, serif;
       font-size: 1.2rem;
-      color: #ffcc00;
+      color: var(--gold-dunkel);
       text-decoration: none;
-      font-weight: bold;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid rgba(201, 162, 39, 0.5);
+      padding-bottom: 3px;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
     .cta:hover {
-      color: #ffffff;
+      color: var(--gold);
+      border-color: var(--gold);
     }
 
     /* ===== EFT-Programm ===== */
     #eftSection {
-      background-color: rgba(255, 255, 255, 0.1);
-      padding: 30px;
-      border-radius: 10px;
+      background-color: rgba(255, 253, 247, 0.85);
+      padding: 35px;
+      border-radius: 14px;
       max-width: 600px;
       width: 100%;
       margin-top: 30px;
+      border: 1px solid rgba(201, 162, 39, 0.45);
+      box-shadow:
+        0 20px 45px rgba(154, 123, 28, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
       display: none;
     }
     #eftSection h2 {
-      color: #ffcc00;
       text-align: center;
       margin-top: 0;
+      font-size: 1.9rem;
     }
     #eftSection h3 {
-      color: #ffcc00;
       margin-bottom: 10px;
+      font-size: 1.4rem;
     }
     .eft-step {
       display: none;
@@ -124,27 +202,29 @@
       margin: 10px 0;
     }
     .eft-phrase {
-      background-color: rgba(255, 204, 0, 0.15);
-      border-left: 4px solid #ffcc00;
+      background: linear-gradient(180deg, rgba(246, 231, 179, 0.5), rgba(239, 230, 212, 0.7));
+      border-left: 4px solid var(--gold);
       padding: 12px 15px;
       border-radius: 6px;
       font-style: italic;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       margin: 15px 0;
+      color: var(--text);
     }
     .eft-instruction {
-      font-size: 1rem;
-      color: #ffd;
+      font-size: 1.05rem;
+      color: var(--text);
     }
     .eft-progress {
       text-align: center;
       font-size: 0.9rem;
-      color: #ffd;
+      color: var(--text-hell);
       margin-bottom: 10px;
+      letter-spacing: 0.08em;
     }
     .eft-progress-bar {
       height: 6px;
-      background-color: rgba(255, 255, 255, 0.2);
+      background-color: rgba(201, 162, 39, 0.18);
       border-radius: 3px;
       overflow: hidden;
       margin-bottom: 20px;
@@ -152,7 +232,7 @@
     .eft-progress-bar div {
       height: 100%;
       width: 0;
-      background-color: #ffcc00;
+      background: linear-gradient(90deg, var(--gold-hell), var(--gold));
       transition: width 0.3s ease;
     }
     .eft-slider-wrap {
@@ -161,13 +241,18 @@
     }
     input[type="range"] {
       width: 100%;
-      accent-color: #ff6600;
+      accent-color: var(--gold);
       cursor: pointer;
     }
     .eft-slider-value {
-      font-size: 2rem;
-      font-weight: bold;
-      color: #ffcc00;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: var(--gold-verlauf);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 1px 1px rgba(255, 253, 245, 0.9));
     }
     .eft-btn-row {
       display: flex;
@@ -177,17 +262,19 @@
       flex: 1;
     }
     button.eft-secondary {
-      background-color: transparent;
-      border: 2px solid #ffcc00;
-      color: #ffcc00;
+      background: rgba(255, 253, 247, 0.6);
+      border: 2px solid var(--gold);
+      color: var(--gold-dunkel);
+      box-shadow: none;
+      text-shadow: none;
     }
     button.eft-secondary:hover {
-      background-color: rgba(255, 204, 0, 0.15);
-      color: #fff;
+      background: rgba(246, 231, 179, 0.4);
+      filter: none;
     }
     .eft-note {
-      font-size: 0.85rem;
-      color: #ddd;
+      font-size: 0.9rem;
+      color: var(--text-hell);
       margin-top: 20px;
     }
   </style>
@@ -195,6 +282,8 @@
 <body>
   <div class="overlay">
     <h1>Bist du gestresst?</h1>
+    <p class="subtitle">Finde es heraus – und löse deinen Stress sanft mit EFT</p>
+    <hr class="gold-divider" />
     <form id="quizForm">
       <div class="question">
         <p>1. Wie oft fühlst du dich angespannt oder nervös?</p>
